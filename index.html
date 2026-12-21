@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>WL2 Wiki &amp; Calc - Weak Legacy 2</title>
+  <title>WL2 Wiki &amp; Calc - Calculadora de Drops, Raids, Incursões e V2 (Weak Legacy 2)</title>
+  <meta name="description" content="Calculadora completa e Wiki atualizada de Weak Legacy 2 (Roblox). Simule drops de chefes (Lv 1 ao 2000), Dungeon, Infinite Train, Incursões / Raid Bosses e tempo médio para Despertar V2." />
+  <meta name="keywords" content="Weak Legacy 2, WL2 Wiki, Calculadora Weak Legacy 2, Drops, Spins, Dungeon, Infinite Train, Incursão, Raid Boss, Marca V2, Sun V2" />
   <style>
     :root {
       --bg: #0d1117;
@@ -36,7 +38,7 @@
     header {
       background: linear-gradient(135deg, #1b1118 0%, #0d1117 100%);
       border-bottom: 1px solid var(--border);
-      padding: 18px 16px;
+      padding: 16px;
       text-align: center;
       position: sticky;
       top: 0;
@@ -44,7 +46,7 @@
     }
 
     header h1 {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 800;
       letter-spacing: 0.5px;
       color: #fff;
@@ -55,9 +57,9 @@
     }
 
     header p {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .container {
@@ -85,7 +87,7 @@
       border: 1px solid var(--border);
       padding: 10px 14px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
@@ -116,7 +118,7 @@
     }
 
     .card-title {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       margin-bottom: 12px;
       display: flex;
@@ -135,6 +137,12 @@
       font-weight: 600;
     }
 
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -142,7 +150,7 @@
     }
 
     @media (max-width: 600px) {
-      .grid-3 {
+      .grid-2, .grid-3 {
         grid-template-columns: 1fr;
       }
     }
@@ -166,7 +174,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 11px 12px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       outline: none;
     }
 
@@ -185,9 +193,9 @@
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 10px 12px;
+      padding: 10px 10px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -214,14 +222,14 @@
     }
 
     .stat-label {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
 
     .stat-value {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
       margin-top: 4px;
       color: #fff;
@@ -312,12 +320,13 @@
 
 <header>
   <h1>WL2 <span>WIKI &amp; CALC</span></h1>
-  <p>Weak Legacy 2 • Wiki Atualizada (Lv 1–2000) &amp; Calculadora de Farm</p>
+  <p>Calculadora de Farm, Incursões, Dungeon &amp; V2 (Weak Legacy 2)</p>
 </header>
 
 <div class="container">
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('bosses', this)">Chefes &amp; NPCs</button>
+    <button class="tab-btn" onclick="switchTab('incursion', this)">Incursões / Raids</button>
     <button class="tab-btn" onclick="switchTab('dungeon', this)">Dungeon &amp; Trem</button>
     <button class="tab-btn" onclick="switchTab('awakening', this)">Despertar (V2)</button>
   </div>
@@ -327,7 +336,7 @@
     <div class="card">
       <div class="card-title">
         <span>Selecionar Inimigo / Missão</span>
-        <span class="badge" id="boss-lv-badge">Lv 150+</span>
+        <span class="badge" id="boss-lv-badge">Lv 625+</span>
       </div>
 
       <div class="form-group">
@@ -341,11 +350,11 @@
           <input type="number" id="kill-count" value="100" min="1" max="100000" oninput="updateBossCalc()" />
         </div>
         <div class="form-group">
-          <label for="sec-per-kill">Ritmo de Farm (Est. + Respawn)</label>
-          <select id="sec-per-kill" onchange="updateBossCalc()">
-            <option value="20">Muito Rápido (Hit-kill / Grupo)</option>
-            <option value="45" selected>Normal (Solo / Respawn Padrão)</option>
-            <option value="90">Lento (Chefe Tanque / Nível Baixo)</option>
+          <label for="boss-pace">Ritmo de Farm</label>
+          <select id="boss-pace" onchange="updateBossCalc()">
+            <option value="fast">Rápido (Hit-kill / Respawn)</option>
+            <option value="normal" selected>Normal (Solo Equilibrado)</option>
+            <option value="slow">Lento (Nível Baixo / Sem Pressa)</option>
           </select>
         </div>
         <div class="form-group">
@@ -360,19 +369,19 @@
       <div class="stat-grid">
         <div class="stat-box">
           <div class="stat-label">HP do Inimigo</div>
-          <div class="stat-value red" id="stat-hp">4.000</div>
+          <div class="stat-value red" id="stat-hp">35.000</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Tempo Estimado</div>
-          <div class="stat-value blue" id="stat-time">1h 15m</div>
+          <div class="stat-value blue" id="stat-time">~1h 15m</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">XP Total (Quests)</div>
-          <div class="stat-value purple" id="stat-xp">2.000.000</div>
+          <div class="stat-value purple" id="stat-xp">12.000.000</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Yen Total (Quests)</div>
-          <div class="stat-value gold" id="stat-yen">200.000</div>
+          <div class="stat-value gold" id="stat-yen">2.700.000</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Média de Spins</div>
@@ -384,13 +393,68 @@
     <div class="card">
       <div class="card-title">
         <span>Tabela de Drops &amp; Probabilidade</span>
-        <span class="badge" id="drop-count-badge">3 itens</span>
+        <span class="badge" id="drop-count-badge">5 itens</span>
       </div>
       <div id="drops-container"></div>
     </div>
   </div>
 
-  <!-- ABA 2: DUNGEON & MUGEN TRAIN -->
+  <!-- ABA 2: INCURSÕES & RAID BOSSES -->
+  <div id="tab-incursion" class="tab-panel">
+    <div class="card">
+      <div class="card-title">
+        <span>Incursões &amp; Raid Bosses</span>
+        <span class="badge" id="inc-loc-badge">Slayer HQ / Eventos</span>
+      </div>
+
+      <div class="form-group">
+        <label for="inc-select">Escolha a Incursão / Raid</label>
+        <select id="inc-select" onchange="updateIncursionCalc()">
+          <option value="entertainment">Entertainment District Raid (Daki - 3 Atos)</option>
+          <option value="yoriichi">Incursão Yoriichi Tsugikuni (Sun Breathing V2)</option>
+          <option value="tanjiro_sun">Incursão Tanjiro Sun (Sun Breathing V1)</option>
+          <option value="rengoku_raid">Incursão Rengoku (Set Your Heart Ablaze)</option>
+          <option value="sanemi_raid">Incursão Sanemi (Idanten Typhoon)</option>
+          <option value="final_selection">Seleção Final / Final Selection (Rank Slayer)</option>
+        </select>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="inc-runs">Quantidade de Incursões</label>
+          <input type="number" id="inc-runs" value="5" min="1" max="500" oninput="updateIncursionCalc()" />
+        </div>
+        <div class="form-group">
+          <label for="inc-pace">Ritmo do Grupo / Solo</label>
+          <select id="inc-pace" onchange="updateIncursionCalc()">
+            <option value="fast">Rápido (Grupo Forte)</option>
+            <option value="normal" selected>Normal (Solo / Duo)</option>
+            <option value="slow">Lento (Iniciante)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-label">Tempo Estimado</div>
+          <div class="stat-value blue" id="inc-time">~30m</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Requisito</div>
+          <div class="stat-value gold" id="inc-req">Sem Penalidade</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">XP / Yen por Run</div>
+          <div class="stat-value purple" id="inc-reward">Baú Distrito</div>
+        </div>
+      </div>
+
+      <div id="inc-drops-list" style="margin-top: 12px;"></div>
+      <div class="note" id="inc-note"></div>
+    </div>
+  </div>
+
+  <!-- ABA 3: DUNGEON & MUGEN TRAIN -->
   <div id="tab-dungeon" class="tab-panel">
     <div class="card">
       <div class="card-title">
@@ -408,11 +472,11 @@
           <input type="number" id="dungeon-runs" value="2" min="1" max="500" oninput="updateDungeonCalc()" />
         </div>
         <div class="form-group">
-          <label for="dungeon-min">Ritmo da Dungeon</label>
-          <select id="dungeon-min" onchange="updateDungeonCalc()">
-            <option value="9">Rápido (Time Forte / Late Game)</option>
-            <option value="13" selected>Médio (Solo Padrão)</option>
-            <option value="18">Lento (Iniciante / Nível Baixo)</option>
+          <label for="dungeon-pace">Ritmo na Dungeon</label>
+          <select id="dungeon-pace" onchange="updateDungeonCalc()">
+            <option value="fast">Rápido (Limpeza em Área)</option>
+            <option value="normal" selected>Normal (Solo Padrão)</option>
+            <option value="slow">Lento (Nível 250–500)</option>
           </select>
         </div>
       </div>
@@ -420,11 +484,11 @@
       <div class="stat-grid">
         <div class="stat-box">
           <div class="stat-label">Tempo Estimado</div>
-          <div class="stat-value blue" id="dg-time">26m</div>
+          <div class="stat-value blue" id="dg-time">~26m</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Crystal Essences</div>
-          <div class="stat-value purple" id="dg-crystal">2.0</div>
+          <div class="stat-value purple" id="dg-crystal">2 garantidas</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Baús (Rare/Epic/Leg)</div>
@@ -471,11 +535,11 @@
           <input type="number" id="train-runs" value="10" min="1" max="500" oninput="updateTrainCalc()" />
         </div>
         <div class="form-group">
-          <label for="train-min">Ritmo da Raid</label>
-          <select id="train-min" onchange="updateTrainCalc()">
-            <option value="8">Rápido (Grupo / Dano Alto)</option>
-            <option value="12" selected>Médio (Padrão)</option>
-            <option value="17">Lento (Solo Difícil)</option>
+          <label for="train-pace">Ritmo no Trem</label>
+          <select id="train-pace" onchange="updateTrainCalc()">
+            <option value="fast">Rápido (Grupo / Build V2)</option>
+            <option value="normal" selected>Normal (Solo End-game)</option>
+            <option value="slow">Lento (Sem Buffs)</option>
           </select>
         </div>
       </div>
@@ -483,7 +547,7 @@
       <div class="stat-grid">
         <div class="stat-box">
           <div class="stat-label">Tempo Estimado</div>
-          <div class="stat-value blue" id="tr-time">2h 0m</div>
+          <div class="stat-value blue" id="tr-time">~2h 0m</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Custo em Tickets</div>
@@ -503,7 +567,7 @@
     </div>
   </div>
 
-  <!-- ABA 3: DESPERTAR (V2) -->
+  <!-- ABA 4: DESPERTAR (V2) -->
   <div id="tab-awakening" class="tab-panel">
     <div class="card">
       <div class="card-title">
@@ -511,30 +575,31 @@
         <span class="badge">Sem Falhas</span>
       </div>
 
-      <div class="form-group">
-        <label for="v2-select">Escolha o Despertar (V2)</label>
-        <select id="v2-select" onchange="updateV2Calc()">
-          <option value="mark">Marca do Caçador V2 (Slayer Mark V2)</option>
-          <option value="flame">Flame Breathing V2 (Rengoku)</option>
-          <option value="akaza">Destructive Death V2 (Akaza BDA)</option>
-          <option value="serpent">Serpent Breathing V2 (Obanai)</option>
-          <option value="water">Water Breathing V2 (Giyu)</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="v2-pace">Seu Ritmo de Jogo (Sem precisar cronometrar)</label>
-        <select id="v2-pace" onchange="updateV2Calc()">
-          <option value="fast">Rápido (Grupo forte / Build end-game)</option>
-          <option value="normal" selected>Normal (Solo equilibrado)</option>
-          <option value="slow">Lento (Solo com calma / Sem pressa)</option>
-        </select>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="v2-select">Escolha o Despertar (V2)</label>
+          <select id="v2-select" onchange="updateV2Calc()">
+            <option value="mark">Marca do Caçador V2 (Slayer Mark V2)</option>
+            <option value="flame">Flame Breathing V2 (Rengoku)</option>
+            <option value="akaza">Destructive Death V2 (Akaza BDA)</option>
+            <option value="serpent">Serpent Breathing V2 (Obanai)</option>
+            <option value="water">Water Breathing V2 (Giyu)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="v2-pace">Ritmo de Jogo</label>
+          <select id="v2-pace" onchange="updateV2Calc()">
+            <option value="fast">Rápido (Grupo / Build Forte)</option>
+            <option value="normal" selected>Normal (Solo Equilibrado)</option>
+            <option value="slow">Lento (Sem Pressa)</option>
+          </select>
+        </div>
       </div>
 
       <div class="stat-grid">
         <div class="stat-box">
           <div class="stat-label">Tempo Total Estimado</div>
-          <div class="stat-value blue" id="v2-time">1h 26m</div>
+          <div class="stat-value blue" id="v2-time">~1h 26m</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Runs Infinite Train</div>
@@ -556,7 +621,7 @@
 </div>
 
 <footer>
-  WL2 Wiki &amp; Calc • Baseado na NamuWiki &amp; Weak Legacy 2 Wiki • Mobile &amp; Desktop
+  WL2 Wiki &amp; Calc • Dados baseados na NamuWiki &amp; Weak Legacy 2 Wiki • Otimizado para Mobile e Desktop
 </footer>
 
 <script>
@@ -763,13 +828,13 @@
   }
 
   function formatDuration(totalSeconds) {
-    if (totalSeconds < 60) return `${Math.round(totalSeconds)}s`;
+    if (totalSeconds < 60) return `~${Math.round(totalSeconds)}s`;
     const mins = Math.floor(totalSeconds / 60);
     const secs = Math.round(totalSeconds % 60);
-    if (mins < 60) return secs > 0 ? `${mins}m ${secs}s` : `${mins}m`;
+    if (mins < 60) return secs > 0 ? `~${mins}m ${secs}s` : `~${mins}m`;
     const hrs = Math.floor(mins / 60);
     const remMins = mins % 60;
-    return `${hrs}h ${remMins}m`;
+    return `~${hrs}h ${remMins}m`;
   }
 
   function switchTab(tabId, btn) {
@@ -801,11 +866,15 @@
     const idx = parseInt(document.getElementById("npc-select").value, 10);
     const npc = NPC_DATABASE[idx];
     const kills = Math.max(1, parseInt(document.getElementById("kill-count").value, 10) || 1);
-    const secPerKill = Math.max(1, parseFloat(document.getElementById("sec-per-kill").value) || 45);
+    const pace = document.getElementById("boss-pace").value;
+
+    const baseSec = npc.killsPerQuest > 1 ? 8 : (npc.hp >= 200000 ? 90 : 45);
+    const paceFactor = pace === "fast" ? 0.55 : (pace === "slow" ? 1.65 : 1.0);
+    const secPerKill = baseSec * paceFactor;
 
     document.getElementById("boss-lv-badge").textContent = npc.lv;
     document.getElementById("stat-hp").textContent = formatNumber(npc.hp);
-    document.getElementById("stat-time").textContent = "~" + formatDuration(kills * secPerKill);
+    document.getElementById("stat-time").textContent = formatDuration(kills * secPerKill);
 
     const questsCompleted = Math.floor(kills / npc.killsPerQuest);
     document.getElementById("stat-xp").textContent = formatNumber(questsCompleted * npc.xp);
@@ -849,10 +918,107 @@
     document.getElementById("stat-spins").textContent = totalExpectedSpins.toFixed(1);
   }
 
+  function updateIncursionCalc() {
+    const incKey = document.getElementById("inc-select").value;
+    const runs = Math.max(1, parseInt(document.getElementById("inc-runs").value, 10) || 1);
+    const pace = document.getElementById("inc-pace").value;
+
+    const incursions = {
+      entertainment: {
+        loc: "Entre Starter Village e Slayer HQ",
+        baseMin: 6,
+        req: "Sem Penalidade ao Morrer",
+        reward: "Entertainment Chest",
+        drops: [
+          { name: "Entertainment Chest (Baú do Distrito)", rate: 100 }
+        ],
+        note: "<strong>Incursão Entertainment District (3 Atos):</strong> Encontre Daki na casa amarela destacada e derrote suas 2 fases. Morrer nesta incursão não gera penalidade; você renasce e continua a luta."
+      },
+      yoriichi: {
+        loc: "Centro da Slayer HQ",
+        baseMin: 5,
+        req: "Clã Kamado + Sun V1 (200 Maestria) + Lv 50+",
+        reward: "200.000 XP / 9.000 Yen",
+        drops: [
+          { name: "Desbloqueio Sun Breathing V2 (1ª vitória)", rate: 100 }
+        ],
+        note: "<strong>Incursão Yoriichi Tsugikuni:</strong> Derrotar este Raid Boss desbloqueia a respiração <em>Sun Breathing V2</em>. Não dropa spins nem itens extras em repetição."
+      },
+      tanjiro_sun: {
+        loc: "Centro da Slayer HQ",
+        baseMin: 4,
+        req: "Nível 30+",
+        reward: "40.000 XP / 8.000 Yen",
+        drops: [
+          { name: "Sun Soul (Desbloqueia Sun Breathing V1)", rate: 100 }
+        ],
+        note: "<strong>Incursão Tanjiro (Sun):</strong> Dropa 100% garantido o item <em>Sun Soul</em> na primeira conclusão para aprender a Sun Breathing V1."
+      },
+      rengoku_raid: {
+        loc: "Centro da Slayer HQ / Starter Village",
+        baseMin: 4,
+        req: "Clã Rengoku + Flame Breathing",
+        reward: "50.000 XP / 10.000 Yen",
+        drops: [
+          { name: "Golpe Especial: Set Your Heart Ablaze", rate: 100 }
+        ],
+        note: "<strong>Incursão Rengoku:</strong> Exige pertencer ao clã Rengoku e dominar todas as formas da Flame Breathing para liberar o golpe exclusivo."
+      },
+      sanemi_raid: {
+        loc: "Centro da Slayer HQ",
+        baseMin: 4,
+        req: "Wind Breathing / Requisitos de Vento",
+        reward: "XP & Yen de Raid",
+        drops: [
+          { name: "Habilidade: Idanten Typhoon", rate: 100 }
+        ],
+        note: "<strong>Incursão Sanemi:</strong> Libera a técnica especial <em>Idanten Typhoon</em> ao vencer o duelo."
+      },
+      final_selection: {
+        loc: "Fim da Trilha de Glicínias (Wisteria Trail)",
+        baseMin: 7,
+        req: "Humano + Nível 30+",
+        reward: "30.000 XP / 5.500 Yen",
+        drops: [
+          { name: "Sistema de Rank Slayer + Uniforme Demon Slayer", rate: 100 }
+        ],
+        note: "<strong>Seleção Final:</strong> Elimine 30 demônios e o Demon Boss no final da trilha para se tornar um Caçador de Oni oficial."
+      }
+    };
+
+    const data = incursions[incKey];
+    const factor = pace === "fast" ? 0.65 : (pace === "slow" ? 1.5 : 1.0);
+    const totalSec = runs * data.baseMin * factor * 60;
+
+    document.getElementById("inc-loc-badge").textContent = data.loc;
+    document.getElementById("inc-time").textContent = formatDuration(totalSec);
+    document.getElementById("inc-req").textContent = data.req;
+    document.getElementById("inc-reward").textContent = data.reward;
+    document.getElementById("inc-note").innerHTML = data.note;
+
+    const list = document.getElementById("inc-drops-list");
+    list.innerHTML = "";
+    data.drops.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "drop-item";
+      row.innerHTML = `
+        <div class="drop-name">${item.name}</div>
+        <div class="drop-stats">
+          <div class="drop-rate">${item.rate}%</div>
+          <div class="drop-expected">Total: ${(runs * (item.rate / 100)).toFixed(1)}x</div>
+        </div>
+      `;
+      list.appendChild(row);
+    });
+  }
+
   function updateDungeonCalc() {
     const waves = Math.max(5, parseInt(document.getElementById("dungeon-waves").value, 10) || 25);
     const runs = Math.max(1, parseInt(document.getElementById("dungeon-runs").value, 10) || 1);
-    const minPerRun = Math.max(1, parseFloat(document.getElementById("dungeon-min").value) || 13);
+    const pace = document.getElementById("dungeon-pace").value;
+
+    const baseMinPer25 = pace === "fast" ? 9 : (pace === "slow" ? 18 : 13);
+    const minPerRun = baseMinPer25 * (waves / 25);
 
     const rollsPerRun = Math.floor(waves / 5);
     const totalRolls = rollsPerRun * runs;
@@ -866,7 +1032,7 @@
 
     const katanaChance = (1 - Math.pow(1 - 0.001, totalRolls)) * 100;
 
-    document.getElementById("dg-time").textContent = "~" + formatDuration(runs * minPerRun * 60);
+    document.getElementById("dg-time").textContent = formatDuration(runs * minPerRun * 60);
     document.getElementById("dg-crystal").textContent = `${guaranteedCrystals} garantidas (+${rngCrystals.toFixed(2)} RNG)`;
     document.getElementById("dg-chests").textContent = `${rareChests.toFixed(1)} / ${epicChests.toFixed(1)} / ${legChests.toFixed(1)}`;
     document.getElementById("dg-katana").textContent = `${katanaChance.toFixed(2)}%`;
@@ -877,7 +1043,9 @@
   function updateTrainCalc() {
     const diff = document.getElementById("train-diff").value;
     const runs = Math.max(1, parseInt(document.getElementById("train-runs").value, 10) || 1);
-    const minPerRun = Math.max(1, parseFloat(document.getElementById("train-min").value) || 12);
+    const pace = document.getElementById("train-pace").value;
+
+    const minPerRun = pace === "fast" ? 8 : (pace === "slow" ? 17 : 12);
 
     const tables = {
       easy: {
@@ -920,7 +1088,7 @@
     };
 
     const data = tables[diff];
-    document.getElementById("tr-time").textContent = "~" + formatDuration(runs * minPerRun * 60);
+    document.getElementById("tr-time").textContent = formatDuration(runs * minPerRun * 60);
     document.getElementById("tr-cost").textContent = `${formatNumber(runs * 100000)} Yen`;
     document.getElementById("tr-v2item").textContent = (runs * data.v2Rate).toFixed(1);
     document.getElementById("tr-crystal").textContent = (runs * data.crystalRate).toFixed(2);
@@ -945,13 +1113,9 @@
   function updateV2Calc() {
     const v2 = document.getElementById("v2-select").value;
     const pace = document.getElementById("v2-pace").value;
-    const paceMap = {
-      fast: { train: 8, dg: 9 },
-      normal: { train: 12, dg: 13 },
-      slow: { train: 17, dg: 18 }
-    };
-    const trainMin = paceMap[pace].train;
-    const dgMin = paceMap[pace].dg;
+
+    const trainMin = pace === "fast" ? 8 : (pace === "slow" ? 17 : 12);
+    const dgMin = pace === "fast" ? 9 : (pace === "slow" ? 18 : 13);
 
     const configs = {
       mark: {
@@ -990,7 +1154,7 @@
     const totalMinutes = (c.trainRuns * trainMin) + (c.dgRuns * dgMin);
     const totalYen = (c.trainRuns * 100000) + c.unlockYen;
 
-    document.getElementById("v2-time").textContent = "~" + formatDuration(totalMinutes * 60);
+    document.getElementById("v2-time").textContent = formatDuration(totalMinutes * 60);
     document.getElementById("v2-tr-runs").textContent = c.trainRuns > 0 ? `${c.trainRuns} Hard` : "0 Runs";
     document.getElementById("v2-dg-runs").textContent = `${c.dgRuns} Runs`;
     document.getElementById("v2-yen").textContent = `${formatNumber(totalYen)} Yen`;
@@ -999,6 +1163,7 @@
 
   initSelect();
   updateBossCalc();
+  updateIncursionCalc();
   updateDungeonCalc();
   updateTrainCalc();
   updateV2Calc();
